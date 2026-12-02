@@ -194,6 +194,16 @@ with weather, applied to a model without it, is not calibrated at all.
 
 ---
 
+## Power BI dashboard
+
+The live scoreboard on one page, built from [`powerbi/prepare.py`](powerbi/prepare.py), which reads the
+published snapshots (2 December 2026): 831,615 forecasts issued and 757,967 scored after the fact,
+National Grid ESO's own forecast best at 0-3 hours (15.4 gCO₂/kWh average miss), the challenger best
+from 3 to 48 hours, and the 80% bands covering 72-78% of outcomes rather than 80%. Open
+[`powerbi/Gridcast Dashboard.pbix`](powerbi/) in the free Power BI Desktop to explore it.
+
+![GridCast dashboard](powerbi/gridcast-dashboard.png)
+
 ## Running it locally
 
 Requires Python 3.11+, Node 22+, and PostgreSQL 16+.
