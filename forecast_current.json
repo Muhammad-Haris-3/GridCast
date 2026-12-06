@@ -1,0 +1,878 @@
+{
+  "snapshot": {
+    "name": "forecast_current",
+    "captured_at_utc": "2026-12-06T17:32:12.355058+00:00",
+    "commit": "cbb67bd4fa79c7f621b950bde6fab7ad5a178617",
+    "params": null
+  },
+  "payload": {
+    "model_version": "B1_seasonal_naive_q_v1",
+    "run_at_utc": "2026-12-06T17:31:50.098991+00:00",
+    "horizons": [
+      {
+        "horizon_periods": 1,
+        "target_sp_start_utc": "2026-12-06T18:00:00+00:00",
+        "point_gco2_kwh": 231.0,
+        "q10_gco2_kwh": 165.0,
+        "q90_gco2_kwh": 297.0,
+        "q025_gco2_kwh": 125.0,
+        "q975_gco2_kwh": 337.0
+      },
+      {
+        "horizon_periods": 2,
+        "target_sp_start_utc": "2026-12-06T18:30:00+00:00",
+        "point_gco2_kwh": 232.0,
+        "q10_gco2_kwh": 166.0,
+        "q90_gco2_kwh": 298.0,
+        "q025_gco2_kwh": 126.0,
+        "q975_gco2_kwh": 338.0
+      },
+      {
+        "horizon_periods": 3,
+        "target_sp_start_utc": "2026-12-06T19:00:00+00:00",
+        "point_gco2_kwh": 225.0,
+        "q10_gco2_kwh": 159.0,
+        "q90_gco2_kwh": 291.0,
+        "q025_gco2_kwh": 119.0,
+        "q975_gco2_kwh": 331.0
+      },
+      {
+        "horizon_periods": 4,
+        "target_sp_start_utc": "2026-12-06T19:30:00+00:00",
+        "point_gco2_kwh": 218.0,
+        "q10_gco2_kwh": 152.0,
+        "q90_gco2_kwh": 284.0,
+        "q025_gco2_kwh": 112.0,
+        "q975_gco2_kwh": 324.0
+      },
+      {
+        "horizon_periods": 5,
+        "target_sp_start_utc": "2026-12-06T20:00:00+00:00",
+        "point_gco2_kwh": 216.0,
+        "q10_gco2_kwh": 150.0,
+        "q90_gco2_kwh": 282.0,
+        "q025_gco2_kwh": 110.0,
+        "q975_gco2_kwh": 322.0
+      },
+      {
+        "horizon_periods": 6,
+        "target_sp_start_utc": "2026-12-06T20:30:00+00:00",
+        "point_gco2_kwh": 214.0,
+        "q10_gco2_kwh": 148.0,
+        "q90_gco2_kwh": 280.0,
+        "q025_gco2_kwh": 108.0,
+        "q975_gco2_kwh": 320.0
+      },
+      {
+        "horizon_periods": 7,
+        "target_sp_start_utc": "2026-12-06T21:00:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 143.0,
+        "q90_gco2_kwh": 275.0,
+        "q025_gco2_kwh": 103.0,
+        "q975_gco2_kwh": 315.0
+      },
+      {
+        "horizon_periods": 8,
+        "target_sp_start_utc": "2026-12-06T21:30:00+00:00",
+        "point_gco2_kwh": 206.0,
+        "q10_gco2_kwh": 140.0,
+        "q90_gco2_kwh": 272.0,
+        "q025_gco2_kwh": 100.0,
+        "q975_gco2_kwh": 312.0
+      },
+      {
+        "horizon_periods": 9,
+        "target_sp_start_utc": "2026-12-06T22:00:00+00:00",
+        "point_gco2_kwh": 205.0,
+        "q10_gco2_kwh": 139.0,
+        "q90_gco2_kwh": 271.0,
+        "q025_gco2_kwh": 99.0,
+        "q975_gco2_kwh": 311.0
+      },
+      {
+        "horizon_periods": 10,
+        "target_sp_start_utc": "2026-12-06T22:30:00+00:00",
+        "point_gco2_kwh": 210.0,
+        "q10_gco2_kwh": 144.0,
+        "q90_gco2_kwh": 276.0,
+        "q025_gco2_kwh": 104.0,
+        "q975_gco2_kwh": 316.0
+      },
+      {
+        "horizon_periods": 11,
+        "target_sp_start_utc": "2026-12-06T23:00:00+00:00",
+        "point_gco2_kwh": 208.0,
+        "q10_gco2_kwh": 142.0,
+        "q90_gco2_kwh": 274.0,
+        "q025_gco2_kwh": 102.0,
+        "q975_gco2_kwh": 314.0
+      },
+      {
+        "horizon_periods": 12,
+        "target_sp_start_utc": "2026-12-06T23:30:00+00:00",
+        "point_gco2_kwh": 212.0,
+        "q10_gco2_kwh": 146.0,
+        "q90_gco2_kwh": 278.0,
+        "q025_gco2_kwh": 106.0,
+        "q975_gco2_kwh": 318.0
+      },
+      {
+        "horizon_periods": 13,
+        "target_sp_start_utc": "2026-12-07T00:00:00+00:00",
+        "point_gco2_kwh": 213.0,
+        "q10_gco2_kwh": 147.0,
+        "q90_gco2_kwh": 279.0,
+        "q025_gco2_kwh": 107.0,
+        "q975_gco2_kwh": 319.0
+      },
+      {
+        "horizon_periods": 14,
+        "target_sp_start_utc": "2026-12-07T00:30:00+00:00",
+        "point_gco2_kwh": 210.0,
+        "q10_gco2_kwh": 144.0,
+        "q90_gco2_kwh": 276.0,
+        "q025_gco2_kwh": 104.0,
+        "q975_gco2_kwh": 316.0
+      },
+      {
+        "horizon_periods": 15,
+        "target_sp_start_utc": "2026-12-07T01:00:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 143.0,
+        "q90_gco2_kwh": 275.0,
+        "q025_gco2_kwh": 103.0,
+        "q975_gco2_kwh": 315.0
+      },
+      {
+        "horizon_periods": 16,
+        "target_sp_start_utc": "2026-12-07T01:30:00+00:00",
+        "point_gco2_kwh": 206.0,
+        "q10_gco2_kwh": 140.0,
+        "q90_gco2_kwh": 272.0,
+        "q025_gco2_kwh": 100.0,
+        "q975_gco2_kwh": 312.0
+      },
+      {
+        "horizon_periods": 17,
+        "target_sp_start_utc": "2026-12-07T02:00:00+00:00",
+        "point_gco2_kwh": 207.0,
+        "q10_gco2_kwh": 141.0,
+        "q90_gco2_kwh": 273.0,
+        "q025_gco2_kwh": 101.0,
+        "q975_gco2_kwh": 313.0
+      },
+      {
+        "horizon_periods": 18,
+        "target_sp_start_utc": "2026-12-07T02:30:00+00:00",
+        "point_gco2_kwh": 208.0,
+        "q10_gco2_kwh": 142.0,
+        "q90_gco2_kwh": 274.0,
+        "q025_gco2_kwh": 102.0,
+        "q975_gco2_kwh": 314.0
+      },
+      {
+        "horizon_periods": 19,
+        "target_sp_start_utc": "2026-12-07T03:00:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 143.0,
+        "q90_gco2_kwh": 275.0,
+        "q025_gco2_kwh": 103.0,
+        "q975_gco2_kwh": 315.0
+      },
+      {
+        "horizon_periods": 20,
+        "target_sp_start_utc": "2026-12-07T03:30:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 143.0,
+        "q90_gco2_kwh": 275.0,
+        "q025_gco2_kwh": 103.0,
+        "q975_gco2_kwh": 315.0
+      },
+      {
+        "horizon_periods": 21,
+        "target_sp_start_utc": "2026-12-07T04:00:00+00:00",
+        "point_gco2_kwh": 206.0,
+        "q10_gco2_kwh": 140.0,
+        "q90_gco2_kwh": 272.0,
+        "q025_gco2_kwh": 100.0,
+        "q975_gco2_kwh": 312.0
+      },
+      {
+        "horizon_periods": 22,
+        "target_sp_start_utc": "2026-12-07T04:30:00+00:00",
+        "point_gco2_kwh": 205.0,
+        "q10_gco2_kwh": 139.0,
+        "q90_gco2_kwh": 271.0,
+        "q025_gco2_kwh": 99.0,
+        "q975_gco2_kwh": 311.0
+      },
+      {
+        "horizon_periods": 23,
+        "target_sp_start_utc": "2026-12-07T05:00:00+00:00",
+        "point_gco2_kwh": 200.0,
+        "q10_gco2_kwh": 134.0,
+        "q90_gco2_kwh": 266.0,
+        "q025_gco2_kwh": 94.0,
+        "q975_gco2_kwh": 306.0
+      },
+      {
+        "horizon_periods": 24,
+        "target_sp_start_utc": "2026-12-07T05:30:00+00:00",
+        "point_gco2_kwh": 197.0,
+        "q10_gco2_kwh": 131.0,
+        "q90_gco2_kwh": 263.0,
+        "q025_gco2_kwh": 91.0,
+        "q975_gco2_kwh": 303.0
+      },
+      {
+        "horizon_periods": 25,
+        "target_sp_start_utc": "2026-12-07T06:00:00+00:00",
+        "point_gco2_kwh": 199.0,
+        "q10_gco2_kwh": 133.0,
+        "q90_gco2_kwh": 265.0,
+        "q025_gco2_kwh": 93.0,
+        "q975_gco2_kwh": 305.0
+      },
+      {
+        "horizon_periods": 26,
+        "target_sp_start_utc": "2026-12-07T06:30:00+00:00",
+        "point_gco2_kwh": 205.0,
+        "q10_gco2_kwh": 139.0,
+        "q90_gco2_kwh": 271.0,
+        "q025_gco2_kwh": 99.0,
+        "q975_gco2_kwh": 311.0
+      },
+      {
+        "horizon_periods": 27,
+        "target_sp_start_utc": "2026-12-07T07:00:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 143.0,
+        "q90_gco2_kwh": 275.0,
+        "q025_gco2_kwh": 103.0,
+        "q975_gco2_kwh": 315.0
+      },
+      {
+        "horizon_periods": 28,
+        "target_sp_start_utc": "2026-12-07T07:30:00+00:00",
+        "point_gco2_kwh": 212.0,
+        "q10_gco2_kwh": 146.0,
+        "q90_gco2_kwh": 278.0,
+        "q025_gco2_kwh": 106.0,
+        "q975_gco2_kwh": 318.0
+      },
+      {
+        "horizon_periods": 29,
+        "target_sp_start_utc": "2026-12-07T08:00:00+00:00",
+        "point_gco2_kwh": 215.0,
+        "q10_gco2_kwh": 149.0,
+        "q90_gco2_kwh": 281.0,
+        "q025_gco2_kwh": 109.0,
+        "q975_gco2_kwh": 321.0
+      },
+      {
+        "horizon_periods": 30,
+        "target_sp_start_utc": "2026-12-07T08:30:00+00:00",
+        "point_gco2_kwh": 216.0,
+        "q10_gco2_kwh": 150.0,
+        "q90_gco2_kwh": 282.0,
+        "q025_gco2_kwh": 110.0,
+        "q975_gco2_kwh": 322.0
+      },
+      {
+        "horizon_periods": 31,
+        "target_sp_start_utc": "2026-12-07T09:00:00+00:00",
+        "point_gco2_kwh": 217.0,
+        "q10_gco2_kwh": 151.0,
+        "q90_gco2_kwh": 283.0,
+        "q025_gco2_kwh": 111.0,
+        "q975_gco2_kwh": 323.0
+      },
+      {
+        "horizon_periods": 32,
+        "target_sp_start_utc": "2026-12-07T09:30:00+00:00",
+        "point_gco2_kwh": 215.0,
+        "q10_gco2_kwh": 149.0,
+        "q90_gco2_kwh": 281.0,
+        "q025_gco2_kwh": 109.0,
+        "q975_gco2_kwh": 321.0
+      },
+      {
+        "horizon_periods": 33,
+        "target_sp_start_utc": "2026-12-07T10:00:00+00:00",
+        "point_gco2_kwh": 216.0,
+        "q10_gco2_kwh": 150.0,
+        "q90_gco2_kwh": 282.0,
+        "q025_gco2_kwh": 110.0,
+        "q975_gco2_kwh": 322.0
+      },
+      {
+        "horizon_periods": 34,
+        "target_sp_start_utc": "2026-12-07T10:30:00+00:00",
+        "point_gco2_kwh": 215.0,
+        "q10_gco2_kwh": 149.0,
+        "q90_gco2_kwh": 281.0,
+        "q025_gco2_kwh": 109.0,
+        "q975_gco2_kwh": 321.0
+      },
+      {
+        "horizon_periods": 35,
+        "target_sp_start_utc": "2026-12-07T11:00:00+00:00",
+        "point_gco2_kwh": 212.0,
+        "q10_gco2_kwh": 146.0,
+        "q90_gco2_kwh": 278.0,
+        "q025_gco2_kwh": 106.0,
+        "q975_gco2_kwh": 318.0
+      },
+      {
+        "horizon_periods": 36,
+        "target_sp_start_utc": "2026-12-07T11:30:00+00:00",
+        "point_gco2_kwh": 211.0,
+        "q10_gco2_kwh": 145.0,
+        "q90_gco2_kwh": 277.0,
+        "q025_gco2_kwh": 105.0,
+        "q975_gco2_kwh": 317.0
+      },
+      {
+        "horizon_periods": 37,
+        "target_sp_start_utc": "2026-12-07T12:00:00+00:00",
+        "point_gco2_kwh": 231.0,
+        "q10_gco2_kwh": 165.0,
+        "q90_gco2_kwh": 297.0,
+        "q025_gco2_kwh": 125.0,
+        "q975_gco2_kwh": 337.0
+      },
+      {
+        "horizon_periods": 38,
+        "target_sp_start_utc": "2026-12-07T12:30:00+00:00",
+        "point_gco2_kwh": 217.0,
+        "q10_gco2_kwh": 151.0,
+        "q90_gco2_kwh": 283.0,
+        "q025_gco2_kwh": 111.0,
+        "q975_gco2_kwh": 323.0
+      },
+      {
+        "horizon_periods": 39,
+        "target_sp_start_utc": "2026-12-07T13:00:00+00:00",
+        "point_gco2_kwh": 218.0,
+        "q10_gco2_kwh": 152.0,
+        "q90_gco2_kwh": 284.0,
+        "q025_gco2_kwh": 112.0,
+        "q975_gco2_kwh": 324.0
+      },
+      {
+        "horizon_periods": 40,
+        "target_sp_start_utc": "2026-12-07T13:30:00+00:00",
+        "point_gco2_kwh": 239.0,
+        "q10_gco2_kwh": 173.0,
+        "q90_gco2_kwh": 305.0,
+        "q025_gco2_kwh": 133.0,
+        "q975_gco2_kwh": 345.0
+      },
+      {
+        "horizon_periods": 41,
+        "target_sp_start_utc": "2026-12-07T14:00:00+00:00",
+        "point_gco2_kwh": 226.0,
+        "q10_gco2_kwh": 160.0,
+        "q90_gco2_kwh": 292.0,
+        "q025_gco2_kwh": 120.0,
+        "q975_gco2_kwh": 332.0
+      },
+      {
+        "horizon_periods": 42,
+        "target_sp_start_utc": "2026-12-07T14:30:00+00:00",
+        "point_gco2_kwh": 228.0,
+        "q10_gco2_kwh": 162.0,
+        "q90_gco2_kwh": 294.0,
+        "q025_gco2_kwh": 122.0,
+        "q975_gco2_kwh": 334.0
+      },
+      {
+        "horizon_periods": 43,
+        "target_sp_start_utc": "2026-12-07T15:00:00+00:00",
+        "point_gco2_kwh": 231.0,
+        "q10_gco2_kwh": 165.0,
+        "q90_gco2_kwh": 297.0,
+        "q025_gco2_kwh": 125.0,
+        "q975_gco2_kwh": 337.0
+      },
+      {
+        "horizon_periods": 44,
+        "target_sp_start_utc": "2026-12-07T15:30:00+00:00",
+        "point_gco2_kwh": 231.0,
+        "q10_gco2_kwh": 165.0,
+        "q90_gco2_kwh": 297.0,
+        "q025_gco2_kwh": 125.0,
+        "q975_gco2_kwh": 337.0
+      },
+      {
+        "horizon_periods": 45,
+        "target_sp_start_utc": "2026-12-07T16:00:00+00:00",
+        "point_gco2_kwh": 234.0,
+        "q10_gco2_kwh": 168.0,
+        "q90_gco2_kwh": 300.0,
+        "q025_gco2_kwh": 128.0,
+        "q975_gco2_kwh": 340.0
+      },
+      {
+        "horizon_periods": 46,
+        "target_sp_start_utc": "2026-12-07T16:30:00+00:00",
+        "point_gco2_kwh": 236.0,
+        "q10_gco2_kwh": 170.0,
+        "q90_gco2_kwh": 302.0,
+        "q025_gco2_kwh": 130.0,
+        "q975_gco2_kwh": 342.0
+      },
+      {
+        "horizon_periods": 47,
+        "target_sp_start_utc": "2026-12-07T17:00:00+00:00",
+        "point_gco2_kwh": 237.0,
+        "q10_gco2_kwh": 171.0,
+        "q90_gco2_kwh": 303.0,
+        "q025_gco2_kwh": 131.0,
+        "q975_gco2_kwh": 343.0
+      },
+      {
+        "horizon_periods": 48,
+        "target_sp_start_utc": "2026-12-07T17:30:00+00:00",
+        "point_gco2_kwh": 237.0,
+        "q10_gco2_kwh": 171.0,
+        "q90_gco2_kwh": 303.0,
+        "q025_gco2_kwh": 131.0,
+        "q975_gco2_kwh": 343.0
+      },
+      {
+        "horizon_periods": 49,
+        "target_sp_start_utc": "2026-12-07T18:00:00+00:00",
+        "point_gco2_kwh": 231.0,
+        "q10_gco2_kwh": 152.0,
+        "q90_gco2_kwh": 310.0,
+        "q025_gco2_kwh": 105.0,
+        "q975_gco2_kwh": 352.0
+      },
+      {
+        "horizon_periods": 50,
+        "target_sp_start_utc": "2026-12-07T18:30:00+00:00",
+        "point_gco2_kwh": 232.0,
+        "q10_gco2_kwh": 153.0,
+        "q90_gco2_kwh": 311.0,
+        "q025_gco2_kwh": 106.0,
+        "q975_gco2_kwh": 353.0
+      },
+      {
+        "horizon_periods": 51,
+        "target_sp_start_utc": "2026-12-07T19:00:00+00:00",
+        "point_gco2_kwh": 225.0,
+        "q10_gco2_kwh": 146.0,
+        "q90_gco2_kwh": 304.0,
+        "q025_gco2_kwh": 99.0,
+        "q975_gco2_kwh": 346.0
+      },
+      {
+        "horizon_periods": 52,
+        "target_sp_start_utc": "2026-12-07T19:30:00+00:00",
+        "point_gco2_kwh": 218.0,
+        "q10_gco2_kwh": 139.0,
+        "q90_gco2_kwh": 297.0,
+        "q025_gco2_kwh": 92.0,
+        "q975_gco2_kwh": 339.0
+      },
+      {
+        "horizon_periods": 53,
+        "target_sp_start_utc": "2026-12-07T20:00:00+00:00",
+        "point_gco2_kwh": 216.0,
+        "q10_gco2_kwh": 137.0,
+        "q90_gco2_kwh": 295.0,
+        "q025_gco2_kwh": 90.0,
+        "q975_gco2_kwh": 337.0
+      },
+      {
+        "horizon_periods": 54,
+        "target_sp_start_utc": "2026-12-07T20:30:00+00:00",
+        "point_gco2_kwh": 214.0,
+        "q10_gco2_kwh": 135.0,
+        "q90_gco2_kwh": 293.0,
+        "q025_gco2_kwh": 88.0,
+        "q975_gco2_kwh": 335.0
+      },
+      {
+        "horizon_periods": 55,
+        "target_sp_start_utc": "2026-12-07T21:00:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 130.0,
+        "q90_gco2_kwh": 288.0,
+        "q025_gco2_kwh": 83.0,
+        "q975_gco2_kwh": 330.0
+      },
+      {
+        "horizon_periods": 56,
+        "target_sp_start_utc": "2026-12-07T21:30:00+00:00",
+        "point_gco2_kwh": 206.0,
+        "q10_gco2_kwh": 127.0,
+        "q90_gco2_kwh": 285.0,
+        "q025_gco2_kwh": 80.0,
+        "q975_gco2_kwh": 327.0
+      },
+      {
+        "horizon_periods": 57,
+        "target_sp_start_utc": "2026-12-07T22:00:00+00:00",
+        "point_gco2_kwh": 205.0,
+        "q10_gco2_kwh": 126.0,
+        "q90_gco2_kwh": 284.0,
+        "q025_gco2_kwh": 79.0,
+        "q975_gco2_kwh": 326.0
+      },
+      {
+        "horizon_periods": 58,
+        "target_sp_start_utc": "2026-12-07T22:30:00+00:00",
+        "point_gco2_kwh": 210.0,
+        "q10_gco2_kwh": 131.0,
+        "q90_gco2_kwh": 289.0,
+        "q025_gco2_kwh": 84.0,
+        "q975_gco2_kwh": 331.0
+      },
+      {
+        "horizon_periods": 59,
+        "target_sp_start_utc": "2026-12-07T23:00:00+00:00",
+        "point_gco2_kwh": 208.0,
+        "q10_gco2_kwh": 129.0,
+        "q90_gco2_kwh": 287.0,
+        "q025_gco2_kwh": 82.0,
+        "q975_gco2_kwh": 329.0
+      },
+      {
+        "horizon_periods": 60,
+        "target_sp_start_utc": "2026-12-07T23:30:00+00:00",
+        "point_gco2_kwh": 212.0,
+        "q10_gco2_kwh": 133.0,
+        "q90_gco2_kwh": 291.0,
+        "q025_gco2_kwh": 86.0,
+        "q975_gco2_kwh": 333.0
+      },
+      {
+        "horizon_periods": 61,
+        "target_sp_start_utc": "2026-12-08T00:00:00+00:00",
+        "point_gco2_kwh": 213.0,
+        "q10_gco2_kwh": 134.0,
+        "q90_gco2_kwh": 292.0,
+        "q025_gco2_kwh": 87.0,
+        "q975_gco2_kwh": 334.0
+      },
+      {
+        "horizon_periods": 62,
+        "target_sp_start_utc": "2026-12-08T00:30:00+00:00",
+        "point_gco2_kwh": 210.0,
+        "q10_gco2_kwh": 131.0,
+        "q90_gco2_kwh": 289.0,
+        "q025_gco2_kwh": 84.0,
+        "q975_gco2_kwh": 331.0
+      },
+      {
+        "horizon_periods": 63,
+        "target_sp_start_utc": "2026-12-08T01:00:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 130.0,
+        "q90_gco2_kwh": 288.0,
+        "q025_gco2_kwh": 83.0,
+        "q975_gco2_kwh": 330.0
+      },
+      {
+        "horizon_periods": 64,
+        "target_sp_start_utc": "2026-12-08T01:30:00+00:00",
+        "point_gco2_kwh": 206.0,
+        "q10_gco2_kwh": 127.0,
+        "q90_gco2_kwh": 285.0,
+        "q025_gco2_kwh": 80.0,
+        "q975_gco2_kwh": 327.0
+      },
+      {
+        "horizon_periods": 65,
+        "target_sp_start_utc": "2026-12-08T02:00:00+00:00",
+        "point_gco2_kwh": 207.0,
+        "q10_gco2_kwh": 128.0,
+        "q90_gco2_kwh": 286.0,
+        "q025_gco2_kwh": 81.0,
+        "q975_gco2_kwh": 328.0
+      },
+      {
+        "horizon_periods": 66,
+        "target_sp_start_utc": "2026-12-08T02:30:00+00:00",
+        "point_gco2_kwh": 208.0,
+        "q10_gco2_kwh": 129.0,
+        "q90_gco2_kwh": 287.0,
+        "q025_gco2_kwh": 82.0,
+        "q975_gco2_kwh": 329.0
+      },
+      {
+        "horizon_periods": 67,
+        "target_sp_start_utc": "2026-12-08T03:00:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 130.0,
+        "q90_gco2_kwh": 288.0,
+        "q025_gco2_kwh": 83.0,
+        "q975_gco2_kwh": 330.0
+      },
+      {
+        "horizon_periods": 68,
+        "target_sp_start_utc": "2026-12-08T03:30:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 130.0,
+        "q90_gco2_kwh": 288.0,
+        "q025_gco2_kwh": 83.0,
+        "q975_gco2_kwh": 330.0
+      },
+      {
+        "horizon_periods": 69,
+        "target_sp_start_utc": "2026-12-08T04:00:00+00:00",
+        "point_gco2_kwh": 206.0,
+        "q10_gco2_kwh": 127.0,
+        "q90_gco2_kwh": 285.0,
+        "q025_gco2_kwh": 80.0,
+        "q975_gco2_kwh": 327.0
+      },
+      {
+        "horizon_periods": 70,
+        "target_sp_start_utc": "2026-12-08T04:30:00+00:00",
+        "point_gco2_kwh": 205.0,
+        "q10_gco2_kwh": 126.0,
+        "q90_gco2_kwh": 284.0,
+        "q025_gco2_kwh": 79.0,
+        "q975_gco2_kwh": 326.0
+      },
+      {
+        "horizon_periods": 71,
+        "target_sp_start_utc": "2026-12-08T05:00:00+00:00",
+        "point_gco2_kwh": 200.0,
+        "q10_gco2_kwh": 121.0,
+        "q90_gco2_kwh": 279.0,
+        "q025_gco2_kwh": 74.0,
+        "q975_gco2_kwh": 321.0
+      },
+      {
+        "horizon_periods": 72,
+        "target_sp_start_utc": "2026-12-08T05:30:00+00:00",
+        "point_gco2_kwh": 197.0,
+        "q10_gco2_kwh": 118.0,
+        "q90_gco2_kwh": 276.0,
+        "q025_gco2_kwh": 71.0,
+        "q975_gco2_kwh": 318.0
+      },
+      {
+        "horizon_periods": 73,
+        "target_sp_start_utc": "2026-12-08T06:00:00+00:00",
+        "point_gco2_kwh": 199.0,
+        "q10_gco2_kwh": 120.0,
+        "q90_gco2_kwh": 278.0,
+        "q025_gco2_kwh": 73.0,
+        "q975_gco2_kwh": 320.0
+      },
+      {
+        "horizon_periods": 74,
+        "target_sp_start_utc": "2026-12-08T06:30:00+00:00",
+        "point_gco2_kwh": 205.0,
+        "q10_gco2_kwh": 126.0,
+        "q90_gco2_kwh": 284.0,
+        "q025_gco2_kwh": 79.0,
+        "q975_gco2_kwh": 326.0
+      },
+      {
+        "horizon_periods": 75,
+        "target_sp_start_utc": "2026-12-08T07:00:00+00:00",
+        "point_gco2_kwh": 209.0,
+        "q10_gco2_kwh": 130.0,
+        "q90_gco2_kwh": 288.0,
+        "q025_gco2_kwh": 83.0,
+        "q975_gco2_kwh": 330.0
+      },
+      {
+        "horizon_periods": 76,
+        "target_sp_start_utc": "2026-12-08T07:30:00+00:00",
+        "point_gco2_kwh": 212.0,
+        "q10_gco2_kwh": 133.0,
+        "q90_gco2_kwh": 291.0,
+        "q025_gco2_kwh": 86.0,
+        "q975_gco2_kwh": 333.0
+      },
+      {
+        "horizon_periods": 77,
+        "target_sp_start_utc": "2026-12-08T08:00:00+00:00",
+        "point_gco2_kwh": 215.0,
+        "q10_gco2_kwh": 136.0,
+        "q90_gco2_kwh": 294.0,
+        "q025_gco2_kwh": 89.0,
+        "q975_gco2_kwh": 336.0
+      },
+      {
+        "horizon_periods": 78,
+        "target_sp_start_utc": "2026-12-08T08:30:00+00:00",
+        "point_gco2_kwh": 216.0,
+        "q10_gco2_kwh": 137.0,
+        "q90_gco2_kwh": 295.0,
+        "q025_gco2_kwh": 90.0,
+        "q975_gco2_kwh": 337.0
+      },
+      {
+        "horizon_periods": 79,
+        "target_sp_start_utc": "2026-12-08T09:00:00+00:00",
+        "point_gco2_kwh": 217.0,
+        "q10_gco2_kwh": 138.0,
+        "q90_gco2_kwh": 296.0,
+        "q025_gco2_kwh": 91.0,
+        "q975_gco2_kwh": 338.0
+      },
+      {
+        "horizon_periods": 80,
+        "target_sp_start_utc": "2026-12-08T09:30:00+00:00",
+        "point_gco2_kwh": 215.0,
+        "q10_gco2_kwh": 136.0,
+        "q90_gco2_kwh": 294.0,
+        "q025_gco2_kwh": 89.0,
+        "q975_gco2_kwh": 336.0
+      },
+      {
+        "horizon_periods": 81,
+        "target_sp_start_utc": "2026-12-08T10:00:00+00:00",
+        "point_gco2_kwh": 216.0,
+        "q10_gco2_kwh": 137.0,
+        "q90_gco2_kwh": 295.0,
+        "q025_gco2_kwh": 90.0,
+        "q975_gco2_kwh": 337.0
+      },
+      {
+        "horizon_periods": 82,
+        "target_sp_start_utc": "2026-12-08T10:30:00+00:00",
+        "point_gco2_kwh": 215.0,
+        "q10_gco2_kwh": 136.0,
+        "q90_gco2_kwh": 294.0,
+        "q025_gco2_kwh": 89.0,
+        "q975_gco2_kwh": 336.0
+      },
+      {
+        "horizon_periods": 83,
+        "target_sp_start_utc": "2026-12-08T11:00:00+00:00",
+        "point_gco2_kwh": 212.0,
+        "q10_gco2_kwh": 133.0,
+        "q90_gco2_kwh": 291.0,
+        "q025_gco2_kwh": 86.0,
+        "q975_gco2_kwh": 333.0
+      },
+      {
+        "horizon_periods": 84,
+        "target_sp_start_utc": "2026-12-08T11:30:00+00:00",
+        "point_gco2_kwh": 211.0,
+        "q10_gco2_kwh": 132.0,
+        "q90_gco2_kwh": 290.0,
+        "q025_gco2_kwh": 85.0,
+        "q975_gco2_kwh": 332.0
+      },
+      {
+        "horizon_periods": 85,
+        "target_sp_start_utc": "2026-12-08T12:00:00+00:00",
+        "point_gco2_kwh": 231.0,
+        "q10_gco2_kwh": 152.0,
+        "q90_gco2_kwh": 310.0,
+        "q025_gco2_kwh": 105.0,
+        "q975_gco2_kwh": 352.0
+      },
+      {
+        "horizon_periods": 86,
+        "target_sp_start_utc": "2026-12-08T12:30:00+00:00",
+        "point_gco2_kwh": 217.0,
+        "q10_gco2_kwh": 138.0,
+        "q90_gco2_kwh": 296.0,
+        "q025_gco2_kwh": 91.0,
+        "q975_gco2_kwh": 338.0
+      },
+      {
+        "horizon_periods": 87,
+        "target_sp_start_utc": "2026-12-08T13:00:00+00:00",
+        "point_gco2_kwh": 218.0,
+        "q10_gco2_kwh": 139.0,
+        "q90_gco2_kwh": 297.0,
+        "q025_gco2_kwh": 92.0,
+        "q975_gco2_kwh": 339.0
+      },
+      {
+        "horizon_periods": 88,
+        "target_sp_start_utc": "2026-12-08T13:30:00+00:00",
+        "point_gco2_kwh": 239.0,
+        "q10_gco2_kwh": 160.0,
+        "q90_gco2_kwh": 318.0,
+        "q025_gco2_kwh": 113.0,
+        "q975_gco2_kwh": 360.0
+      },
+      {
+        "horizon_periods": 89,
+        "target_sp_start_utc": "2026-12-08T14:00:00+00:00",
+        "point_gco2_kwh": 226.0,
+        "q10_gco2_kwh": 147.0,
+        "q90_gco2_kwh": 305.0,
+        "q025_gco2_kwh": 100.0,
+        "q975_gco2_kwh": 347.0
+      },
+      {
+        "horizon_periods": 90,
+        "target_sp_start_utc": "2026-12-08T14:30:00+00:00",
+        "point_gco2_kwh": 228.0,
+        "q10_gco2_kwh": 149.0,
+        "q90_gco2_kwh": 307.0,
+        "q025_gco2_kwh": 102.0,
+        "q975_gco2_kwh": 349.0
+      },
+      {
+        "horizon_periods": 91,
+        "target_sp_start_utc": "2026-12-08T15:00:00+00:00",
+        "point_gco2_kwh": 231.0,
+        "q10_gco2_kwh": 152.0,
+        "q90_gco2_kwh": 310.0,
+        "q025_gco2_kwh": 105.0,
+        "q975_gco2_kwh": 352.0
+      },
+      {
+        "horizon_periods": 92,
+        "target_sp_start_utc": "2026-12-08T15:30:00+00:00",
+        "point_gco2_kwh": 231.0,
+        "q10_gco2_kwh": 152.0,
+        "q90_gco2_kwh": 310.0,
+        "q025_gco2_kwh": 105.0,
+        "q975_gco2_kwh": 352.0
+      },
+      {
+        "horizon_periods": 93,
+        "target_sp_start_utc": "2026-12-08T16:00:00+00:00",
+        "point_gco2_kwh": 234.0,
+        "q10_gco2_kwh": 155.0,
+        "q90_gco2_kwh": 313.0,
+        "q025_gco2_kwh": 108.0,
+        "q975_gco2_kwh": 355.0
+      },
+      {
+        "horizon_periods": 94,
+        "target_sp_start_utc": "2026-12-08T16:30:00+00:00",
+        "point_gco2_kwh": 236.0,
+        "q10_gco2_kwh": 157.0,
+        "q90_gco2_kwh": 315.0,
+        "q025_gco2_kwh": 110.0,
+        "q975_gco2_kwh": 357.0
+      },
+      {
+        "horizon_periods": 95,
+        "target_sp_start_utc": "2026-12-08T17:00:00+00:00",
+        "point_gco2_kwh": 237.0,
+        "q10_gco2_kwh": 158.0,
+        "q90_gco2_kwh": 316.0,
+        "q025_gco2_kwh": 111.0,
+        "q975_gco2_kwh": 358.0
+      },
+      {
+        "horizon_periods": 96,
+        "target_sp_start_utc": "2026-12-08T17:30:00+00:00",
+        "point_gco2_kwh": 237.0,
+        "q10_gco2_kwh": 158.0,
+        "q90_gco2_kwh": 316.0,
+        "q025_gco2_kwh": 111.0,
+        "q975_gco2_kwh": 358.0
+      }
+    ]
+  }
+}

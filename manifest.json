@@ -1,0 +1,29 @@
+{
+  "captured_at_utc": "2026-12-06T17:32:12.355058+00:00",
+  "commit": "cbb67bd4fa79c7f621b950bde6fab7ad5a178617",
+  "files": {
+    "status": {
+      "captured_at_utc": "2026-12-06T17:32:12.355058+00:00"
+    },
+    "forecast_current": {
+      "captured_at_utc": "2026-12-06T17:32:12.355058+00:00"
+    },
+    "accuracy": {
+      "captured_at_utc": "2026-12-06T17:32:12.355058+00:00"
+    },
+    "leaderboard": {
+      "captured_at_utc": "2026-12-06T17:32:12.355058+00:00"
+    },
+    "models": {
+      "captured_at_utc": "2026-12-06T17:32:12.355058+00:00"
+    },
+    "integrity": {
+      "captured_at_utc": "2026-12-06T17:32:12.355058+00:00"
+    },
+    "plan": {
+      "captured_at_utc": "2026-12-06T17:32:12.355058+00:00"
+    }
+  },
+  "failed": {},
+  "note": "Derived cache of the serving payloads, rebuilt every pipeline run. The forecast register and the monthly seals are the record; this is not."
+}
