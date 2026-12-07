@@ -175,6 +175,14 @@ def _search_periods(
     )
 
 
+# The replay reads every scored run in its window, once an hour from the
+# snapshot job. Over all history that grew without bound: on 2026-12-07 it was
+# ~120k rows a run, nearly all of the project's transfer, and it would have
+# spent Neon's monthly allowance by mid-December again. Thirty days keeps the
+# rate current and the read flat.
+HIT_RATE_WINDOW_DAYS = 30
+
+
 def _hit_rate(
     model_version: str,
     horizon_group: str,
@@ -222,9 +230,10 @@ def _hit_rate(
           LEFT JOIN register.reg_forecast_score s ON s.forecast_id = f.forecast_id
          WHERE f.model_version = %(model)s
            AND f.horizon_periods <= %(max_horizon)s
+           AND f.run_at_utc >= now() - make_interval(days => %(days)s)
          ORDER BY f.run_at_utc, f.horizon_periods
         """,
-        {"model": model_version, "max_horizon": max_horizon},
+        {"model": model_version, "max_horizon": max_horizon, "days": HIT_RATE_WINDOW_DAYS},
         readonly=True,
     )
 
@@ -276,8 +285,10 @@ def _hit_rate(
         "hits": hits,
         "hit_rate": round(hits / decisions, 3),
         "baseline": 0.333,
+        "window_days": HIT_RATE_WINDOW_DAYS,
         "note": (
-            f"Of {decisions:,} past {duration_hours:g}h recommendations within "
+            f"In the last {HIT_RATE_WINDOW_DAYS} days, of {decisions:,} past "
+            f"{duration_hours:g}h recommendations within "
             f"{within_hours:g}h at this horizon, {hits:,} landed in the cleanest "
             f"third of their feasible windows. Picking at random would land there "
             f"about a third of the time."
