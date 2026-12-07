@@ -14,6 +14,8 @@ include = ["gridcast*", "api*"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# One-off helpers that draw the Power BI dashboard's artwork; not pipeline code.
+extend-exclude = ["powerbi"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "DTZ"]

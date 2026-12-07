@@ -171,6 +171,10 @@ def record_run(job: str, run_id: uuid.UUID | None = None) -> None:
     if METER.queries == 0:
         return
 
+    # In the job's own log too, so finding the heavy reader does not need the
+    # database whose allowance is the thing running out.
+    print(f"transfer: {job} {METER.summary()}")
+
     try:
         with connect() as conn, conn.cursor() as cur:
             cur.execute(
