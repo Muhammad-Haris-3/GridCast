@@ -1,0 +1,129 @@
+{
+  "snapshot": {
+    "name": "status",
+    "captured_at_utc": "2026-12-12T18:02:16.659211+00:00",
+    "commit": "2be3b1dcd80d9117e359592735767f4225f0feb3",
+    "params": null
+  },
+  "payload": {
+    "reported_by": "pipeline",
+    "env": null,
+    "commit": "2be3b1dcd80d9117e359592735767f4225f0feb3",
+    "milestone": "M9 \u2014 operational resilience",
+    "serving_host": null,
+    "database": "ok",
+    "readonly_role_in_use": null,
+    "warnings": [
+      "Estimated database transfer is at 59% of the period's allowance. Deferrable jobs stand down at 90%; issuing and scoring do not."
+    ],
+    "spine": {
+      "periods": 153552,
+      "first_period_utc": "2018-05-09T00:00:00+00:00",
+      "last_period_utc": "2027-02-09T23:30:00+00:00"
+    },
+    "recent_runs": [
+      {
+        "source": "register",
+        "job": "score",
+        "status": "success",
+        "started_at_utc": "2026-12-12T18:02:13.669509+00:00",
+        "finished_at_utc": "2026-12-12T18:02:15.291063+00:00",
+        "rows_read": 395,
+        "rows_written": 395
+      },
+      {
+        "source": "G2_gbm_v1",
+        "job": "forecast",
+        "status": "success",
+        "started_at_utc": "2026-12-12T18:02:07.505987+00:00",
+        "finished_at_utc": "2026-12-12T18:02:11.972545+00:00",
+        "rows_read": 96,
+        "rows_written": 96
+      },
+      {
+        "source": "ESO_published",
+        "job": "forecast",
+        "status": "success",
+        "started_at_utc": "2026-12-12T18:02:04.331089+00:00",
+        "finished_at_utc": "2026-12-12T18:02:07.220542+00:00",
+        "rows_read": 78,
+        "rows_written": 78
+      },
+      {
+        "source": "B0_persistence_v1",
+        "job": "forecast",
+        "status": "success",
+        "started_at_utc": "2026-12-12T18:02:01.042355+00:00",
+        "finished_at_utc": "2026-12-12T18:02:04.058499+00:00",
+        "rows_read": 96,
+        "rows_written": 96
+      },
+      {
+        "source": "B1_seasonal_naive_q_v1",
+        "job": "forecast",
+        "status": "success",
+        "started_at_utc": "2026-12-12T18:01:57.107865+00:00",
+        "finished_at_utc": "2026-12-12T18:02:00.774956+00:00",
+        "rows_read": 96,
+        "rows_written": 96
+      },
+      {
+        "source": "om_forecast",
+        "job": "ingest",
+        "status": "success",
+        "started_at_utc": "2026-12-12T18:01:27.371813+00:00",
+        "finished_at_utc": "2026-12-12T18:01:31.310265+00:00",
+        "rows_read": 864,
+        "rows_written": 76
+      },
+      {
+        "source": "ex_demand",
+        "job": "ingest",
+        "status": "success",
+        "started_at_utc": "2026-12-12T18:01:25.485934+00:00",
+        "finished_at_utc": "2026-12-12T18:01:27.130279+00:00",
+        "rows_read": 132,
+        "rows_written": 1
+      },
+      {
+        "source": "ci_genmix",
+        "job": "ingest",
+        "status": "success",
+        "started_at_utc": "2026-12-12T18:01:21.804156+00:00",
+        "finished_at_utc": "2026-12-12T18:01:25.241573+00:00",
+        "rows_read": 175,
+        "rows_written": 0
+      },
+      {
+        "source": "ci_intensity",
+        "job": "ingest",
+        "status": "success",
+        "started_at_utc": "2026-12-12T18:01:19.463720+00:00",
+        "finished_at_utc": "2026-12-12T18:01:21.538831+00:00",
+        "rows_read": 175,
+        "rows_written": 0
+      },
+      {
+        "source": "register",
+        "job": "score",
+        "status": "success",
+        "started_at_utc": "2026-12-12T17:32:12.711603+00:00",
+        "finished_at_utc": "2026-12-12T17:32:14.237594+00:00",
+        "rows_read": 395,
+        "rows_written": 395
+      }
+    ],
+    "transfer": {
+      "period_start_utc": "2026-12-01T00:00:00+00:00",
+      "bytes_estimated": 3145977726,
+      "bytes_estimated_human": "2.9 GB",
+      "budget_bytes": 5368709120,
+      "budget_human": "5.0 GB",
+      "fraction_used": 0.586,
+      "rows_returned": 48789296,
+      "runs_recorded": 2984,
+      "state": "warn",
+      "estimate_note": "Measured from the width of returned values, not from the wire. It will disagree with the provider's figure; it exists to make a regression visible, not to say how much allowance is left."
+    }
+  }
+}

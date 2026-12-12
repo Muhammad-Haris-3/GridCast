@@ -1,0 +1,141 @@
+{
+  "snapshot": {
+    "name": "leaderboard",
+    "captured_at_utc": "2026-12-12T18:02:16.659211+00:00",
+    "commit": "2be3b1dcd80d9117e359592735767f4225f0feb3",
+    "params": null
+  },
+  "payload": {
+    "rows": [
+      {
+        "horizon_group": "H1",
+        "model_version": "ESO_published",
+        "n": 15702,
+        "mae": 15.371,
+        "mase": 0.3846,
+        "position": 1
+      },
+      {
+        "horizon_group": "H1",
+        "model_version": "G2_gbm_v1",
+        "n": 15223,
+        "mae": 21.457,
+        "mase": 0.5368,
+        "position": 2
+      },
+      {
+        "horizon_group": "H1",
+        "model_version": "B0_persistence_v1",
+        "n": 15702,
+        "mae": 40.617,
+        "mase": 1.0162,
+        "position": 3
+      },
+      {
+        "horizon_group": "H1",
+        "model_version": "B1_seasonal_naive_q_v1",
+        "n": 15708,
+        "mae": 45.454,
+        "mase": 1.1372,
+        "position": 4
+      },
+      {
+        "horizon_group": "H2",
+        "model_version": "G2_gbm_v1",
+        "n": 45214,
+        "mae": 22.66,
+        "mase": 0.5667,
+        "position": 1
+      },
+      {
+        "horizon_group": "H2",
+        "model_version": "ESO_published",
+        "n": 46489,
+        "mae": 25.997,
+        "mase": 0.6502,
+        "position": 2
+      },
+      {
+        "horizon_group": "H2",
+        "model_version": "B1_seasonal_naive_q_v1",
+        "n": 46507,
+        "mae": 45.628,
+        "mase": 1.1412,
+        "position": 3
+      },
+      {
+        "horizon_group": "H2",
+        "model_version": "B0_persistence_v1",
+        "n": 46489,
+        "mae": 48.102,
+        "mase": 1.2031,
+        "position": 4
+      },
+      {
+        "horizon_group": "H3",
+        "model_version": "G2_gbm_v1",
+        "n": 59169,
+        "mae": 23.318,
+        "mase": 0.583,
+        "position": 1
+      },
+      {
+        "horizon_group": "H3",
+        "model_version": "ESO_published",
+        "n": 60582,
+        "mae": 32.956,
+        "mase": 0.824,
+        "position": 2
+      },
+      {
+        "horizon_group": "H3",
+        "model_version": "B1_seasonal_naive_q_v1",
+        "n": 60606,
+        "mae": 46.976,
+        "mase": 1.1745,
+        "position": 3
+      },
+      {
+        "horizon_group": "H3",
+        "model_version": "B0_persistence_v1",
+        "n": 60582,
+        "mae": 49.798,
+        "mase": 1.2451,
+        "position": 4
+      },
+      {
+        "horizon_group": "H4",
+        "model_version": "G2_gbm_v1",
+        "n": 111829,
+        "mae": 26.23,
+        "mase": 0.6554,
+        "position": 1
+      },
+      {
+        "horizon_group": "H4",
+        "model_version": "ESO_published",
+        "n": 113767,
+        "mae": 33.804,
+        "mase": 0.8446,
+        "position": 2
+      },
+      {
+        "horizon_group": "H4",
+        "model_version": "B0_persistence_v1",
+        "n": 113767,
+        "mae": 54.881,
+        "mase": 1.3712,
+        "position": 3
+      },
+      {
+        "horizon_group": "H4",
+        "model_version": "B1_seasonal_naive_q_v1",
+        "n": 113815,
+        "mae": 55.181,
+        "mase": 1.3787,
+        "position": 4
+      }
+    ],
+    "note": "ESO_published is National Grid ESO's own forecast, recorded at the horizon we received it. Unlike a backtest, this comparison is horizon-matched \u2014 which is the only reason it is a fair one."
+  }
+}

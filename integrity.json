@@ -1,0 +1,78 @@
+{
+  "snapshot": {
+    "name": "integrity",
+    "captured_at_utc": "2026-12-12T18:02:16.659211+00:00",
+    "commit": "2be3b1dcd80d9117e359592735767f4225f0feb3",
+    "params": null
+  },
+  "payload": {
+    "serving_host": "ep-sweet-unit-ay0ookfd-pooler.c-5.us-east-2.aws.neon.tech/neondb",
+    "register": {
+      "forecasts": 1022579,
+      "models": 4,
+      "first_issued": "2026-08-12T19:22:49.564801+00:00",
+      "last_issued": "2026-12-12T18:01:54.501605+00:00"
+    },
+    "scored": 953669,
+    "seals": [
+      {
+        "period_month": "2026-11-01",
+        "row_count": 266088,
+        "sealed_at_utc": "2026-12-01T22:08:23.867581+00:00"
+      },
+      {
+        "period_month": "2026-10-01",
+        "row_count": 390463,
+        "sealed_at_utc": "2026-11-01T10:58:12.541192+00:00"
+      },
+      {
+        "period_month": "2026-09-01",
+        "row_count": 117045,
+        "sealed_at_utc": "2026-10-01T10:39:39.237230+00:00"
+      },
+      {
+        "period_month": "2026-08-01",
+        "row_count": 23549,
+        "sealed_at_utc": "2026-09-02T08:18:16.869624+00:00"
+      }
+    ],
+    "recent_audits": [
+      {
+        "checked_at_utc": "2026-12-11T20:22:05.904454+00:00",
+        "period_month": "2026-11-01",
+        "passed": true,
+        "expected_count": 266088,
+        "observed_count": 266088
+      },
+      {
+        "checked_at_utc": "2026-12-11T20:22:05.107916+00:00",
+        "period_month": "2026-10-01",
+        "passed": true,
+        "expected_count": 390463,
+        "observed_count": 390463
+      },
+      {
+        "checked_at_utc": "2026-12-11T20:22:04.326594+00:00",
+        "period_month": "2026-09-01",
+        "passed": true,
+        "expected_count": 117045,
+        "observed_count": 117045
+      },
+      {
+        "checked_at_utc": "2026-12-11T20:22:03.729703+00:00",
+        "period_month": "2026-08-01",
+        "passed": true,
+        "expected_count": 23549,
+        "observed_count": 23549
+      },
+      {
+        "checked_at_utc": "2026-12-10T19:07:35.937281+00:00",
+        "period_month": "2026-11-01",
+        "passed": true,
+        "expected_count": 266088,
+        "observed_count": 266088
+      }
+    ],
+    "guarantee": "The application role holds INSERT on the forecast register and has no UPDATE or DELETE. Closed months are hashed and the hash is committed to git, so the live database can be checked against a public history."
+  }
+}
