@@ -29,3 +29,5 @@ sources:
       - name: reg_forecast_point
       - name: reg_forecast_score
       - name: reg_forecast_seal
+      - name: reg_accuracy_archive
+      - name: reg_excluded_archive

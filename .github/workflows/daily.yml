@@ -24,8 +24,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
+    # Seals and archive manifests are pushed to main, and archived months to
+    # releases. Without this every monthly seal push failed with a 403.
+    permissions:
+      contents: write
+
     env:
       GRIDCAST_DATABASE_URL: ${{ secrets.GRIDCAST_DATABASE_URL }}
+      GH_TOKEN: ${{ github.token }}
 
     steps:
       - uses: actions/checkout@v5
@@ -110,10 +116,27 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add seals/
             git commit -m "Seal the register for the closed month"
+            git pull --rebase
             git push
           else
             echo "no new seals to commit"
           fi
+
+      # The register is what fills Neon's 1024 MB. A sealed month is published
+      # as a release, its manifest pushed, and only then removed from the
+      # database (gridcast/archive.py). Most days neither step has anything to do.
+      - name: Archive closed months
+        run: |
+          python -m gridcast.archive --export
+          if [ -n "$(git status --porcelain archive/)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add archive/
+            git commit -m "Archive the register's closed months"
+            git pull --rebase
+            git push
+          fi
+          python -m gridcast.archive --prune
 
       # Recalibrate the published intervals from a year of matured actuals.
       #

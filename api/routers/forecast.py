@@ -241,15 +241,27 @@ def integrity() -> dict[str, Any]:
     """
     register = fetch_one(
         """
-        SELECT count(*) AS forecasts,
-               count(DISTINCT model_version) AS models,
-               min(run_at_utc) AS first_issued,
+        -- Archived months count: their forecasts are public files, not gone.
+        SELECT count(*) + (SELECT coalesce(sum(row_count), 0) FROM register.reg_archive)::bigint
+                   AS forecasts,
+               (SELECT count(*) FROM (SELECT model_version FROM register.reg_forecast_point
+                UNION SELECT model_version FROM register.reg_accuracy_archive) m) AS models,
+               least(min(run_at_utc), (SELECT min(first_issued) FROM register.reg_archive))
+                   AS first_issued,
                max(run_at_utc) AS last_issued
           FROM register.reg_forecast_point
         """,
         readonly=True,
     )
-    scored = fetch_one("SELECT count(*) AS scored FROM register.reg_forecast_score", readonly=True)
+    scored = fetch_one(
+        "SELECT count(*) + (SELECT coalesce(sum(score_count), 0) FROM register.reg_archive)::bigint"
+        " AS scored FROM register.reg_forecast_score",
+        readonly=True,
+    )
+    archived = fetch_all(
+        "SELECT period_month, row_count, url FROM register.reg_archive ORDER BY period_month",
+        readonly=True,
+    )
     seals = fetch_all(
         "SELECT period_month, row_count, sealed_at_utc FROM register.reg_forecast_seal "
         "ORDER BY period_month DESC LIMIT 12",
@@ -265,10 +277,13 @@ def integrity() -> dict[str, Any]:
         "register": register,
         "scored": scored["scored"] if scored else 0,
         "seals": seals,
+        "archived": archived,
         "recent_audits": audits,
         "guarantee": (
             "The application role holds INSERT on the forecast register and has no "
             "UPDATE or DELETE. Closed months are hashed and the hash is committed "
-            "to git, so the live database can be checked against a public history."
+            "to git, so the register can be checked against a public history. Months "
+            "older than about two are kept as public files rather than in the "
+            "database, each checked row for row before it moved."
         ),
     }

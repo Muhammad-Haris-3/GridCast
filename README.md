@@ -35,6 +35,7 @@ GridCast keeps score, including on itself.
 |---|---|
 | **Append-only register.** The application role has no `UPDATE` or `DELETE` permission on the forecast table — enforced by a database grant, not a code convention | Retrospective editing of forecasts |
 | **Monthly integrity seals** committed to git as `seals/YYYY-MM.json` | Silent tampering — the live database can be checked against public commit history by someone with access to neither |
+| **Public archive of closed months** as release files, one per month, each matched row for row before it left the database | Losing or thinning the record to fit a free database |
 | **`CHECK (target > run_at)`** in the table definition | Backdated forecasts, the simplest way to fake accuracy |
 | **Point-in-time features.** Every feature is expressed relative to *issue time*, never to the target period; a knowability guard raises on any value we could not have held | Lookahead leakage, the failure that silently invalidates every accuracy claim |
 | **Pre-registered promotion rule**, committed at M0 before any model existed | Choosing the decision rule after seeing which model won |
@@ -256,6 +257,7 @@ npm --prefix web run dev
 | `api/` | Read-only FastAPI service |
 | `web/` | Next.js frontend |
 | `seals/` | Monthly register integrity seals — externally verifiable |
+| `archive/` | Manifests of the months kept as release files — hashes, counts and links |
 
 ---
 

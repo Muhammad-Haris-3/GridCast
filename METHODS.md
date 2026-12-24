@@ -109,7 +109,8 @@ exists**, and scored automatically once the actual arrives.
 | Forecasts cannot be edited | The application role holds `INSERT` on the register and has no `UPDATE` or `DELETE` — a database grant, not a convention |
 | Backdating is impossible | `CHECK (target_sp_start_utc > run_at_utc)` |
 | Issue time is not rounded | Rounding down would claim up to 29 minutes more lead time than the model had |
-| Tampering is detectable by outsiders | Monthly hashes over the register are committed to git; the live database can be checked against public history |
+| Tampering is detectable by outsiders | Monthly hashes over the register are committed to git; the live database can be checked against public history. The seals for August to November 2026 were computed on time but reached git only on 24 December, because the job that pushes them had no permission to |
+| Old months are kept, not dropped | Since 24 December 2026 a month leaves the database about a month after it ends, for a public file: [`archive/`](archive/) holds the manifests, [Releases](https://github.com/Muhammad-Haris-3/GridCast/releases) the rows. Before any row is removed the published file is downloaded, matched to the seal, and compared with the database row for row; the accuracy figures must come out identical or nothing is removed |
 | The seal has been shown to work | Verified by appending a row after sealing and confirming the audit fails loudly with a non-zero exit |
 
 ---

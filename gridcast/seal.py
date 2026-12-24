@@ -14,6 +14,9 @@ Anyone can then recompute the hash from the live API's published forecasts and
 compare it against a file whose history is public and timestamped. Checking that
 GridCast has not rewritten its own past needs no access to anything private.
 
+A month that has been archived is checked the same way from its public file:
+register-YYYY-MM.csv.xz carries every row and its row_hash.
+
 A mismatch is never smoothed over. It fails the job, writes a permanent audit
 row, and raises an alert — including when the mismatch is presumably innocent,
 because a seal that tolerates innocent mismatches provides no evidence about the
@@ -24,11 +27,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
 from gridcast.config import get_settings
-from gridcast.db import connect
+from gridcast.db import connect, fetch_all
 
 SEALS_DIR = Path(__file__).resolve().parent.parent / "seals"
 
@@ -115,33 +120,80 @@ def seal_new_months() -> int:
             )
 
         path = SEALS_DIR / f"{month['period_month']:%Y-%m}.json"
-        path.write_text(
-            json.dumps(
-                {
-                    "period_month": f"{month['period_month']:%Y-%m}",
-                    "row_count": month["row_count"],
-                    "seal_hash": month["seal_hash"].hex(),
-                    "sealed_at_utc": datetime.now(UTC).isoformat(),
-                    "sealed_by_commit": settings.build_id,
-                    "algorithm": (
-                        "sha256 over the concatenated hex row_hash values of every "
-                        "forecast issued in this UTC month, ordered by forecast_id"
-                    ),
-                },
-                indent=2,
-            )
-            + "\n",
-            encoding="utf-8",
-        )
+        write_file(path, month, datetime.now(UTC), settings.build_id)
         print(f"  sealed {month['period_month']:%Y-%m}: {month['row_count']:,} rows -> {path.name}")
         sealed += 1
 
     return sealed
 
 
+def write_missing_files() -> None:
+    """Write the public file of any seal that has none.
+
+    The daily job could not push until 2026-12-24 (403), so every seal from
+    August on existed only in the database. The original sealing time is kept;
+    the git history shows when each one actually became public.
+    """
+    SEALS_DIR.mkdir(exist_ok=True)
+    rows = fetch_all(
+        "SELECT period_month, row_count, seal_hash, sealed_at_utc, sealed_by_commit"
+        " FROM register.reg_forecast_seal ORDER BY period_month"
+    )
+    for row in rows:
+        path = SEALS_DIR / f"{row['period_month']:%Y-%m}.json"
+        if not path.exists():
+            write_file(path, row, row["sealed_at_utc"], row["sealed_by_commit"])
+            print(f"  wrote the missing {path.name}")
+
+
+def write_file(path: Path, month: dict, sealed_at: datetime, commit: str) -> None:
+    path.write_text(
+        json.dumps(
+            {
+                "period_month": f"{month['period_month']:%Y-%m}",
+                "row_count": month["row_count"],
+                "seal_hash": month["seal_hash"].hex(),
+                "sealed_at_utc": sealed_at.isoformat(),
+                "sealed_by_commit": commit,
+                "algorithm": (
+                    "sha256 over the concatenated hex row_hash values of every "
+                    "forecast issued in this UTC month, ordered by forecast_id"
+                ),
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+
+def published_asset_sha256(url: str) -> str:
+    """The digest GitHub computed for a release file when it was uploaded."""
+    repo, _, rest = url.removeprefix("https://github.com/").partition("/releases/download/")
+    tag, _, name = rest.partition("/")
+    request = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases/tags/{tag}")
+    if token := os.environ.get("GH_TOKEN"):
+        request.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(request, timeout=60) as response:
+        assets = json.load(response)["assets"]
+    digests = [a.get("digest") or "" for a in assets if a["name"] == name]
+    return digests[0].removeprefix("sha256:") if digests else ""
+
+
+def archived_months() -> dict:
+    rows = fetch_all("SELECT period_month, file_sha256, url FROM register.reg_archive")
+    return {row["period_month"]: row for row in rows}
+
+
 def audit() -> int:
-    """Recompute every stored seal and compare. Returns the number of failures."""
+    """Recompute every stored seal and compare. Returns the number of failures.
+
+    An archived month has no rows to recompute from. Its file matched the seal
+    row for row when it left (gridcast/archive.py), so what is checked daily is
+    that the published file is still that file.
+    """
     existing = stored_seals()
+    archived = archived_months()
     failures = 0
 
     if not existing:
@@ -149,7 +201,12 @@ def audit() -> int:
         return 0
 
     for period_month, stored in sorted(existing.items()):
-        fresh = compute_seal_for(period_month)
+        if period_month in archived:
+            kept = archived[period_month]
+            intact = published_asset_sha256(kept["url"]) == kept["file_sha256"]
+            fresh = dict(stored) if intact else None
+        else:
+            fresh = compute_seal_for(period_month)
         observed_hash = fresh["seal_hash"] if fresh and fresh["seal_hash"] else b""
         observed_count = fresh["row_count"] if fresh else 0
         passed = observed_hash == stored["seal_hash"] and observed_count == stored["row_count"]
@@ -202,6 +259,7 @@ def main() -> int:
         count = seal_new_months()
         if count == 0:
             print("  no newly closed months to seal")
+        write_missing_files()
 
     if do_audit:
         print("auditing seals:")

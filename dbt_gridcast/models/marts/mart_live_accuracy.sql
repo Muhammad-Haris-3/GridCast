@@ -28,97 +28,32 @@
     resumed. The windows are declared in the degraded_windows macro and the
     excluded points are published, with their count and the reason, by
     mart_excluded_scores. Nothing is removed from the register itself.
+
+    Months live in two places and are added up here: recent ones in the register,
+    through mart_accuracy_parts, and archived ones as the sums that view held
+    when they left. A month is in exactly one of them.
 */
 
-with scored as (
+with parts as (
 
-    select
-        f.forecast_id,
-        f.model_version,
-        f.run_at_utc,
-        f.target_sp_start_utc,
-        f.horizon_periods,
-        s.actual_gco2_kwh,
-        s.abs_error,
-        s.sq_error,
-        s.in_80_interval,
-        s.in_95_interval,
-        s.scale_mae_seasonal_naive,
-        f.q90_gco2_kwh - f.q10_gco2_kwh as interval_width_80
-    from {{ source('register', 'reg_forecast_point') }} f
-    join {{ source('register', 'reg_forecast_score') }} s
-      on s.forecast_id = f.forecast_id
-    where not exists (
-        select 1
-        from ({{ degraded_windows() }}) d
-        where d.model_version = f.model_version
-          and f.run_at_utc >= d.from_utc
-          and f.run_at_utc <  d.until_utc
-    )
-
-),
-
-models_issuing as (
-
-    -- How many distinct models forecast at each issue time. A target is
-    -- comparable only when every one of them covered it.
-    --
-    -- The exclusion is repeated here and is not optional. Counting a degraded
-    -- model as a participant would make every target it forecast uncomparable
-    -- for everybody else, quietly deleting three days of valid B0, B1 and ESO
-    -- points along with the invalid G2 ones.
-    select run_at_utc, count(distinct model_version) as models_at_issue
-    from {{ source('register', 'reg_forecast_point') }} f
-    where not exists (
-        select 1
-        from ({{ degraded_windows() }}) d
-        where d.model_version = f.model_version
-          and f.run_at_utc >= d.from_utc
-          and f.run_at_utc <  d.until_utc
-    )
-    group by run_at_utc
-
-),
-
-comparable as (
-
-    select s.run_at_utc, s.target_sp_start_utc
-    from scored s
-    join models_issuing m on m.run_at_utc = s.run_at_utc
-    group by s.run_at_utc, s.target_sp_start_utc, m.models_at_issue
-    having count(distinct s.model_version) = max(m.models_at_issue)
-
-),
-
-horizon_grouped as (
-
-    select
-        s.*,
-        case
-            when s.horizon_periods between 1 and 6   then 'H1'
-            when s.horizon_periods between 7 and 24  then 'H2'
-            when s.horizon_periods between 25 and 48 then 'H3'
-            else 'H4'
-        end as horizon_group
-    from scored s
-    join comparable c
-      on c.run_at_utc = s.run_at_utc
-     and c.target_sp_start_utc = s.target_sp_start_utc
+    select * from {{ ref('mart_accuracy_parts') }}
+    union all
+    select * from {{ source('register', 'reg_accuracy_archive') }}
 
 )
 
 select
     model_version,
     horizon_group,
-    count(*)                                        as n,
-    round(avg(abs_error), 3)                        as mae,
-    round(sqrt(avg(sq_error)), 3)                   as rmse,
-    round(avg(abs_error) / nullif(max(scale_mae_seasonal_naive), 0), 4) as mase,
-    round(avg(interval_width_80), 2)                as interval_width_80,
-    round(avg(case when in_80_interval then 1.0 else 0.0 end), 4) as coverage_80,
-    round(avg(case when in_95_interval then 1.0 else 0.0 end), 4) as coverage_95,
-    min(target_sp_start_utc)                        as first_target,
-    max(target_sp_start_utc)                        as last_target
-from horizon_grouped
+    sum(n)::bigint                                  as n,
+    round(sum(sum_abs_error) / sum(n), 3)           as mae,
+    round(sqrt(sum(sum_sq_error) / sum(n)), 3)      as rmse,
+    round(sum(sum_abs_error) / sum(n) / nullif(max(max_scale), 0), 4) as mase,
+    round(sum(sum_width_80) / nullif(sum(n_width_80), 0), 2) as interval_width_80,
+    round(sum(n_in_80) / sum(n), 4)                 as coverage_80,
+    round(sum(n_in_95) / sum(n), 4)                 as coverage_95,
+    min(first_target)                               as first_target,
+    max(last_target)                                as last_target
+from parts
 group by model_version, horizon_group
 order by horizon_group, mae
