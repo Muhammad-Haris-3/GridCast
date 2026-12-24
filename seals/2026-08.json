@@ -1,0 +1,8 @@
+{
+  "period_month": "2026-08",
+  "row_count": 23549,
+  "seal_hash": "675daac19e164dc82e81c5cdd9a32ab39df2e779b50641eccb9c1c9b05c0f3d3",
+  "sealed_at_utc": "2026-09-02T08:18:16.869624+00:00",
+  "sealed_by_commit": "73881875f4e72f065bc5c632500abec908c67494",
+  "algorithm": "sha256 over the concatenated hex row_hash values of every forecast issued in this UTC month, ordered by forecast_id"
+}
