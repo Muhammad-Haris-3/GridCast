@@ -52,9 +52,9 @@ jobs:
         if: always()
         run: python -m gridcast.gapfill --lookback 30 --detect-only
 
-      # Prune old landing rows to stay within Neon's 512 MB ceiling.
+      # Prune old landing rows to keep landing from adding to the register's growth.
       #
-      # The pipeline (every 30 min) runs dbt build, which materialises
+      # The pipeline (hourly) runs dbt build, which materialises
       # fct_weather_hour. Once that table holds the typed weather, the raw
       # JSON in lnd_om_vintage is dead weight. This step deletes it daily,
       # keeping only a short window for revision capture.

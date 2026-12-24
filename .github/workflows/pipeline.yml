@@ -14,6 +14,11 @@ on:
   schedule:
     - cron: "0 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Run now even in the second half of the hour"
+        type: boolean
+        default: false
 
 # A delayed run must never overlap the next one. Two ingestions writing the same
 # window concurrently would both see "no existing row" and both insert.
@@ -22,8 +27,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # An external scheduler dispatches this at :00 and :30, because GitHub drops
+  # most scheduled runs. So the hourly cron above never set the pace: the
+  # pipeline kept running twice an hour, spending twice the transfer and growing
+  # the register ~10 MB a day until it hit the 1024 MB limit on 2026-12-20.
+  gate:
+    name: Hourly gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - id: gate
+        run: |
+          minute=$((10#$(date -u +%M)))
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] \
+             && [ "${{ inputs.force }}" != "true" ] && [ "$minute" -ge 25 ]; then
+            echo "minute $minute: the :00 run covers this hour"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   ingest:
     name: Ingest, heal, rebuild
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 

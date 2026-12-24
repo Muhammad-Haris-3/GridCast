@@ -1,8 +1,8 @@
 """Prune landing tables to reclaim storage.
 
-The Neon free tier has a 512 MB ceiling. With four forecast models writing
-every hour, the database grows ~4.7 MB/day and has ~40 MB free — roughly six
-days until it stops accepting writes.
+The Neon free tier has a 1024 MB ceiling (512 MB until late 2026). What fills it
+is the forecast register, which is append-only and not touched here: ~5 MB a day
+with four models writing every hour. Pruning keeps landing from adding to that.
 
 This script deletes old rows from the landing tables whose content has been
 materialised into typed marts. It is safe to run because:
@@ -90,79 +90,44 @@ def count_rows_to_delete(table: str, time_col: str, keep_days: int) -> dict:
     return row
 
 
-def prune_table(table: str, time_col: str, keep_days: int, *, execute: bool) -> int:
-    """Rebuild the table with only recent rows, then drop the original.
+def prune_table(
+    table: str, time_col: str, keep_days: int, *, execute: bool, superseded: bool = False
+) -> int:
+    """Delete rows past the window, and optionally rows a newer fetch replaced.
 
-    NOT `DELETE` plus `VACUUM FULL`, which is what this did first and which
-    cannot work here.
+    One DELETE in one transaction. It used to copy the kept rows aside, drop the
+    table, and rebuild it from the committed DDL in a second transaction. On
+    2026-12-20 the database was full, the rebuild failed after the drop had
+    committed, and `lnd_ci_genmix` was gone: every pipeline and daily run failed
+    for four days. The rows survived only in the parked copy.
 
-    VACUUM FULL rewrites a table into fresh space before releasing the old — so
-    reclaiming 184 MB needs 184 MB free to do it in. This database has 40 MB.
-    The command would fail, and on a database already at its ceiling a failing
-    rewrite is a worse position than not starting.
+    A DELETE returns no space to Neon, but autovacuum makes it reusable, and a
+    table pruned daily by about what it gains stays the size it is.
 
-    Plain DELETE does not help either: dead rows stay on the pages, and Neon
-    counts them against the project limit until its own history window expires.
-
-    Rebuilding inverts the requirement. The retention windows keep a few
-    thousand rows out of hundreds of thousands, so the copy needs space for what
-    is kept rather than for what is discarded, and `DROP TABLE` releases the
-    original immediately — measured on this database earlier when dropping a
-    23 MB table moved the total the same instant.
-
-    The table is recreated from `sql/002_landing.sql` rather than cloned with
-    `LIKE`, because a cloned bigserial default still points at the original
-    sequence, which the drop then removes. Rebuilding from the committed DDL
-    means the restored table is defined by the same file as every other
-    deployment.
+    `superseded` is for tables whose only reader takes the latest row per key
+    (`latest_landing_row`). The mix API revises its figures on nearly every
+    fetch, so 1,440 periods were held as 46,891 rows.
     """
     if not execute:
         return 0
 
-    schema, name = table.split(".")
-    cutoff_sql = f"now() - interval '{keep_days} days'"
-
     with connect() as conn, conn.cursor() as cur:
-        cur.execute(f"SELECT count(*) AS n FROM {table} WHERE {time_col} < {cutoff_sql}")
-        to_delete = cur.fetchone()["n"]
-        if to_delete == 0:
-            return 0
+        cur.execute(f"DELETE FROM {table} WHERE {time_col} < now() - interval '{keep_days} days'")
+        deleted = cur.rowcount
+        if superseded:
+            cur.execute(
+                f"DELETE FROM {table} old USING {table} newer "
+                f"WHERE newer.{time_col} = old.{time_col} "
+                "AND (newer.fetched_at_utc, newer.landing_id) "
+                "> (old.fetched_at_utc, old.landing_id)"
+            )
+            deleted += cur.rowcount
+    return deleted
 
-        # Park the rows worth keeping, drop the original, rebuild from DDL,
-        # put them back. All in one transaction: a failure part-way leaves the
-        # landing table exactly as it was.
-        cur.execute(f"DROP TABLE IF EXISTS {schema}.{name}_keep")
-        cur.execute(
-            f"CREATE TABLE {schema}.{name}_keep AS "
-            f"SELECT * FROM {table} WHERE {time_col} >= {cutoff_sql}"
-        )
-        # CASCADE, because the staging views read this table and Postgres will
-        # not drop it out from under them.
-        #
-        # Safe only because those views are dbt's, not ours: they hold no data,
-        # they are recreated from committed SQL, and the caller runs `dbt build`
-        # immediately afterwards. CASCADE against anything dbt does not own
-        # would be a different and much worse proposition.
-        cur.execute(f"DROP TABLE {table} CASCADE")
 
-    # Recreate from the committed schema, then restore.
-    from gridcast.migrate import main as apply_schema
-
-    apply_schema()
-
-    with connect() as conn, conn.cursor() as cur:
-        cur.execute(f"INSERT INTO {table} SELECT * FROM {schema}.{name}_keep")
-        restored = cur.rowcount
-        cur.execute(f"DROP TABLE {schema}.{name}_keep")
-        # The rebuilt sequence starts at 1; move it past the restored ids so a
-        # later insert cannot collide with a row that survived the prune.
-        cur.execute(
-            f"SELECT setval(pg_get_serial_sequence('{table}', 'landing_id'), "
-            f"COALESCE((SELECT max(landing_id) FROM {table}), 1))"
-        )
-
-    print(f"    kept {restored:,} rows, released {to_delete:,}")
-    return to_delete
+# Tables whose superseded rows no model reads. lnd_ci_intensity is NOT one: its
+# revision history feeds stg_ci_intensity and is the record of what was published.
+LATEST_ROW_ONLY = {"landing.lnd_ci_genmix"}
 
 
 def main():
@@ -307,10 +272,6 @@ def main():
     print(f"\n{'=' * 70}")
     print(f"Total rows to delete: {total_to_delete:,}")
 
-    if total_to_delete == 0:
-        print("\nNothing to prune.")
-        return
-
     if not args.execute:
         print("\nThis is a DRY RUN. No data was changed.")
         print("Run with --execute to perform the deletion.")
@@ -321,21 +282,15 @@ def main():
     # -----------------------------------------------------------------------
     print("\nDeleting...")
 
-    for table, time_col, keep_days, info, _size_info in results:
-        if info["delete_count"] == 0:
-            print(f"  {table}: nothing to delete")
-            continue
-
-        deleted = prune_table(table, time_col, keep_days, execute=True)
+    for table, time_col, keep_days, _info, _size_info in results:
+        deleted = prune_table(
+            table, time_col, keep_days, execute=True, superseded=table in LATEST_ROW_ONLY
+        )
         print(f"  {table}: deleted {deleted:,} rows")
 
     # -----------------------------------------------------------------------
-    # No VACUUM step.
-    #
-    # Rebuilding each table and dropping the original releases the space
-    # directly, which is the whole reason for that approach. VACUUM FULL would
-    # need as much free space as the table it is rewriting, which is exactly
-    # what a database at its ceiling does not have.
+    # No VACUUM FULL: it needs as much free space as the table it rewrites,
+    # which is what a database at its ceiling does not have.
     # -----------------------------------------------------------------------
 
     # -----------------------------------------------------------------------

@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS landing.run_log (
 
 CREATE INDEX IF NOT EXISTS run_log_run_id_idx  ON landing.run_log (run_id);
 CREATE INDEX IF NOT EXISTS run_log_started_idx ON landing.run_log (started_at_utc DESC);
-CREATE INDEX IF NOT EXISTS run_log_source_idx  ON landing.run_log (source, started_at_utc DESC);
+-- One scan in its life, 2.3 MB of a full database (2026-12-24).
+DROP INDEX IF EXISTS landing.run_log_source_idx;
 
 COMMENT ON COLUMN landing.run_log.rows_read IS
     'Records returned by the API.';

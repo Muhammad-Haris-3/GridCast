@@ -1,23 +1,40 @@
 name: Storage
 
-# Manual, read-only: says which tables hold the database's bytes.
+# Manual. The report is read-only; restore_genmix is a one-off repair.
 on:
   workflow_dispatch:
+    inputs:
+      restore_genmix:
+        description: "Restore landing.lnd_ci_genmix from its parked copy"
+        type: boolean
+        default: false
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
 
 jobs:
   report:
     name: Storage report
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
       GRIDCAST_DATABASE_URL: ${{ secrets.GRIDCAST_DATABASE_URL }}
+      PYTHONPATH: .
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements-serve.txt
-      - run: python scripts/storage_report.py
-        env:
-          PYTHONPATH: .
+      - if: inputs.restore_genmix
+        run: python scripts/restore_genmix.py
+      - if: always() && inputs.restore_genmix
+        uses: actions/upload-artifact@v4
+        with:
+          name: genmix-keep-backup
+          path: genmix_keep.jsonl.gz
+          retention-days: 90
+      - if: always()
+        run: python scripts/storage_report.py

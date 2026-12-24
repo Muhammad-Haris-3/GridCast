@@ -20,6 +20,7 @@ including CI with an empty warehouse.
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 
@@ -90,8 +91,7 @@ def test_prune_script_does_not_use_vacuum_full() -> None:
     """VACUUM FULL cannot reclaim space on a database that is already full.
 
     It rewrites the table into fresh space before releasing the old, so freeing
-    184 MB needs 184 MB free to do it in. The rebuild-and-drop approach needs
-    room only for the rows being kept.
+    184 MB needs 184 MB free to do it in.
     """
     script = (Path(__file__).resolve().parent.parent / "scripts" / "prune_landing.py").read_text(
         encoding="utf-8"
@@ -108,3 +108,38 @@ def test_prune_script_does_not_use_vacuum_full() -> None:
         "VACUUM FULL needs as much free space as the table it rewrites, which is "
         f"exactly what a database at its ceiling does not have. Found: {executed}"
     )
+
+
+def test_prune_never_drops_a_landing_table() -> None:
+    """2026-12-20: the drop committed, the rebuild hit the size limit, and the
+    pipeline had no lnd_ci_genmix for four days. No prune may have that window."""
+    script = (Path(__file__).resolve().parent.parent / "scripts" / "prune_landing.py").read_text(
+        encoding="utf-8"
+    )
+    assert "DROP TABLE" not in script
+
+
+@pytest.mark.skipif(not os.environ.get("GRIDCAST_DATABASE_URL"), reason="needs a database")
+def test_prune_keeps_the_latest_row_of_each_period() -> None:
+    from gridcast.db import connect
+    from scripts.prune_landing import prune_table
+
+    insert = (
+        "INSERT INTO landing.lnd_ci_genmix"
+        " (sp_start_utc, payload, payload_hash, fetched_at_utc, run_id)"
+        " VALUES (date_trunc('hour', now()) - %s * interval '1 day', %s::jsonb, '\\x00',"
+        " now() - %s * interval '1 hour', gen_random_uuid())"
+    )
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("DELETE FROM landing.lnd_ci_genmix")
+        # Two revisions of a recent period, one of another, one past the window.
+        for days, version, hours in ((1, 1, 5), (1, 2, 3), (2, 3, 9), (40, 4, 1)):
+            cur.execute(insert, (days, f'{{"v": {version}}}', hours))
+
+    table = "landing.lnd_ci_genmix"
+    assert prune_table(table, "sp_start_utc", 30, execute=True, superseded=True) == 2
+
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("SELECT payload ->> 'v' AS v FROM landing.lnd_ci_genmix ORDER BY 1")
+        assert [row["v"] for row in cur.fetchall()] == ["2", "3"]
+        cur.execute("DELETE FROM landing.lnd_ci_genmix")
