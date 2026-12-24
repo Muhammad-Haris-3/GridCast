@@ -123,8 +123,8 @@ jobs:
           fi
 
       # The register is what fills Neon's 1024 MB. A sealed month is published
-      # as a release, its manifest pushed, and only then removed from the
-      # database (gridcast/archive.py). Most days neither step has anything to do.
+      # as a release and its manifest pushed. Removing it from the database
+      # (python -m gridcast.archive --prune) is not switched on yet.
       - name: Archive closed months
         run: |
           python -m gridcast.archive --export
@@ -136,7 +136,6 @@ jobs:
             git pull --rebase
             git push
           fi
-          python -m gridcast.archive --prune
 
       # Recalibrate the published intervals from a year of matured actuals.
       #
