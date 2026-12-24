@@ -1,0 +1,23 @@
+name: Storage
+
+# Manual, read-only: says which tables hold the database's bytes.
+on:
+  workflow_dispatch:
+
+jobs:
+  report:
+    name: Storage report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GRIDCAST_DATABASE_URL: ${{ secrets.GRIDCAST_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-serve.txt
+      - run: python scripts/storage_report.py
+        env:
+          PYTHONPATH: .
