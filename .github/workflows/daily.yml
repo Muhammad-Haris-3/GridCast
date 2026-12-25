@@ -80,7 +80,14 @@ jobs:
       # by then held only the retention window.
       - name: Rebuild warehouse before pruning
         working-directory: dbt_gridcast
-        run: dbt build --profiles-dir .
+        # Counted at the network interface: dbt's reads never pass the meter.
+        run: |
+          rx() { cat /sys/class/net/eth0/statistics/rx_bytes; }
+          before=$(rx); status=0
+          dbt build --profiles-dir . || status=$?
+          spent=$(( $(rx) - before ))
+          (cd .. && python -m gridcast.usage --record-wire dbt "$spent") || true
+          exit "$status"
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGUSER: ${{ secrets.PGUSER }}

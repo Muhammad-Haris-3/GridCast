@@ -292,7 +292,20 @@ def main() -> int:
     parser.add_argument(
         "--check", action="store_true", help="Exit non-zero when past the decline threshold"
     )
+    parser.add_argument(
+        "--record-wire",
+        nargs=2,
+        metavar=("JOB", "BYTES"),
+        help="Add bytes counted at the network interface, for a tool this meter cannot see",
+    )
     args = parser.parse_args()
+
+    if args.record_wire:
+        job, count = args.record_wire
+        # dbt opens its own connections, so nothing it reads passes MeteredCursor.
+        METER.queries, METER.bytes_estimated = 1, max(0, int(count))
+        record_run(job)
+        return 0
 
     status = budget_status()
     print(f"billing period began {status['period_start_utc'][:10]}")
