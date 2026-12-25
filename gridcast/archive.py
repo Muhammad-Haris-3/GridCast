@@ -30,7 +30,7 @@ from typing import Any
 
 from gridcast.config import get_settings
 from gridcast.db import connect, fetch_all
-from gridcast.usage import record_on_exit
+from gridcast.usage import record_on_exit, should_decline
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_DIR = ROOT / "archive"
@@ -355,6 +355,9 @@ def main() -> int:
     months = eligible()
     if not months:
         print("no closed month is old enough to archive")
+        return 0
+    # Reading a month out costs up to ~5% of the allowance (250 MB on 2026-12-24).
+    if args.export and should_decline("archive"):
         return 0
 
     removed = 0

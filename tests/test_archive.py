@@ -177,3 +177,12 @@ def test_any_difference_stops_the_removal(
     with pytest.raises(archive.ArchiveError):
         archive.prune(MONTH, manifest)
     assert _count() == 16, "nothing may be removed"
+
+
+def test_export_waits_when_the_transfer_allowance_is_short(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("sys.argv", ["archive", "--export"])
+    monkeypatch.setattr(archive, "record_on_exit", lambda job: None)
+    monkeypatch.setattr(archive, "eligible", lambda: [date(2026, 11, 1)])
+    monkeypatch.setattr(archive, "should_decline", lambda job: True)
+    monkeypatch.setattr(archive, "export", lambda month: pytest.fail("read a month out anyway"))
+    assert archive.main() == 0

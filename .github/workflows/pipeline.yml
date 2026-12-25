@@ -92,8 +92,13 @@ jobs:
         # Counted at the network interface: dbt's reads never pass the meter.
         run: |
           rx() { cat /sys/class/net/eth0/statistics/rx_bytes; }
+          # Tests are most of what dbt reads. Past the transfer threshold they run
+          # once a day (daily.yml) so that forecasts can keep running every hour.
+          verb=build
+          (cd .. && python -m gridcast.usage --check > /dev/null) || verb=run
+          echo "dbt $verb"
           before=$(rx); status=0
-          dbt build --profiles-dir . || status=$?
+          dbt "$verb" --profiles-dir . || status=$?
           spent=$(( $(rx) - before ))
           (cd .. && python -m gridcast.usage --record-wire dbt "$spent") || true
           exit "$status"
