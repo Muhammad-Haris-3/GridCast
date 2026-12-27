@@ -82,7 +82,9 @@ jobs:
         working-directory: dbt_gridcast
         # Counted at the network interface: dbt's reads never pass the meter.
         run: |
-          rx() { cat /sys/class/net/eth0/statistics/rx_bytes; }
+          # Every interface but loopback: the name differs between runners, and a
+          # count that fails must never stop the rebuild (2026-12-27).
+          rx() { awk '/:/ && !/^ *lo:/ {sub(/.*:/, ""); n += $1} END {printf "%.0f", n}' /proc/net/dev || echo 0; }
           before=$(rx); status=0
           dbt build --profiles-dir . || status=$?
           spent=$(( $(rx) - before ))
