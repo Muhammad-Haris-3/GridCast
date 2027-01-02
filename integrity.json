@@ -1,0 +1,105 @@
+{
+  "snapshot": {
+    "name": "integrity",
+    "captured_at_utc": "2027-01-02T19:50:25.382215+00:00",
+    "commit": "7b6e598ae470e1b4ead6a5d55f9d9c3e2f16ba95",
+    "params": null
+  },
+  "payload": {
+    "serving_host": "ep-sweet-unit-ay0ookfd-pooler.c-5.us-east-2.aws.neon.tech/neondb",
+    "register": {
+      "forecasts": 1258516,
+      "models": 4,
+      "first_issued": "2026-08-12T19:22:49.564801+00:00",
+      "last_issued": "2027-01-02T19:49:51.342177+00:00"
+    },
+    "scored": 1163046,
+    "seals": [
+      {
+        "period_month": "2026-12-01",
+        "row_count": 441857,
+        "sealed_at_utc": "2027-01-01T12:03:15.164130+00:00"
+      },
+      {
+        "period_month": "2026-11-01",
+        "row_count": 266088,
+        "sealed_at_utc": "2026-12-01T22:08:23.867581+00:00"
+      },
+      {
+        "period_month": "2026-10-01",
+        "row_count": 390463,
+        "sealed_at_utc": "2026-11-01T10:58:12.541192+00:00"
+      },
+      {
+        "period_month": "2026-09-01",
+        "row_count": 117045,
+        "sealed_at_utc": "2026-10-01T10:39:39.237230+00:00"
+      },
+      {
+        "period_month": "2026-08-01",
+        "row_count": 23549,
+        "sealed_at_utc": "2026-09-02T08:18:16.869624+00:00"
+      }
+    ],
+    "archived": [
+      {
+        "period_month": "2026-08-01",
+        "row_count": 23549,
+        "url": "https://github.com/Muhammad-Haris-3/GridCast/releases/download/register-2026-08/register-2026-08.csv.xz"
+      },
+      {
+        "period_month": "2026-09-01",
+        "row_count": 117045,
+        "url": "https://github.com/Muhammad-Haris-3/GridCast/releases/download/register-2026-09/register-2026-09.csv.xz"
+      },
+      {
+        "period_month": "2026-10-01",
+        "row_count": 390463,
+        "url": "https://github.com/Muhammad-Haris-3/GridCast/releases/download/register-2026-10/register-2026-10.csv.xz"
+      },
+      {
+        "period_month": "2026-11-01",
+        "row_count": 266088,
+        "url": "https://github.com/Muhammad-Haris-3/GridCast/releases/download/register-2026-11/register-2026-11.csv.xz"
+      }
+    ],
+    "recent_audits": [
+      {
+        "checked_at_utc": "2027-01-02T11:02:05.041118+00:00",
+        "period_month": "2026-12-01",
+        "passed": true,
+        "expected_count": 441857,
+        "observed_count": 441857
+      },
+      {
+        "checked_at_utc": "2027-01-02T11:02:03.552067+00:00",
+        "period_month": "2026-11-01",
+        "passed": true,
+        "expected_count": 266088,
+        "observed_count": 266088
+      },
+      {
+        "checked_at_utc": "2027-01-02T11:02:02.581673+00:00",
+        "period_month": "2026-10-01",
+        "passed": true,
+        "expected_count": 390463,
+        "observed_count": 390463
+      },
+      {
+        "checked_at_utc": "2027-01-02T11:02:01.627696+00:00",
+        "period_month": "2026-09-01",
+        "passed": true,
+        "expected_count": 117045,
+        "observed_count": 117045
+      },
+      {
+        "checked_at_utc": "2027-01-02T11:02:00.640656+00:00",
+        "period_month": "2026-08-01",
+        "passed": true,
+        "expected_count": 23549,
+        "observed_count": 23549
+      }
+    ],
+    "guarantee": "The application role holds INSERT on the forecast register and has no UPDATE or DELETE. Closed months are hashed and the hash is committed to git, so the register can be checked against a public history. Months older than about two are kept as public files rather than in the database, each checked row for row before it moved."
+  }
+}

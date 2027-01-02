@@ -1,0 +1,127 @@
+{
+  "snapshot": {
+    "name": "status",
+    "captured_at_utc": "2027-01-02T19:50:25.382215+00:00",
+    "commit": "7b6e598ae470e1b4ead6a5d55f9d9c3e2f16ba95",
+    "params": null
+  },
+  "payload": {
+    "reported_by": "pipeline",
+    "env": null,
+    "commit": "7b6e598ae470e1b4ead6a5d55f9d9c3e2f16ba95",
+    "milestone": "M9 \u2014 operational resilience",
+    "serving_host": null,
+    "database": "ok",
+    "readonly_role_in_use": null,
+    "warnings": [],
+    "spine": {
+      "periods": 154560,
+      "first_period_utc": "2018-05-09T00:00:00+00:00",
+      "last_period_utc": "2027-03-02T23:30:00+00:00"
+    },
+    "recent_runs": [
+      {
+        "source": "register",
+        "job": "score",
+        "status": "success",
+        "started_at_utc": "2027-01-02T19:50:22.485944+00:00",
+        "finished_at_utc": "2027-01-02T19:50:23.883045+00:00",
+        "rows_read": 224,
+        "rows_written": 224
+      },
+      {
+        "source": "G2_gbm_v1",
+        "job": "forecast",
+        "status": "success",
+        "started_at_utc": "2027-01-02T19:50:14.385376+00:00",
+        "finished_at_utc": "2027-01-02T19:50:20.177669+00:00",
+        "rows_read": 96,
+        "rows_written": 96
+      },
+      {
+        "source": "ESO_published",
+        "job": "forecast",
+        "status": "success",
+        "started_at_utc": "2027-01-02T19:50:06.958372+00:00",
+        "finished_at_utc": "2027-01-02T19:50:13.974748+00:00",
+        "rows_read": 95,
+        "rows_written": 95
+      },
+      {
+        "source": "B0_persistence_v1",
+        "job": "forecast",
+        "status": "success",
+        "started_at_utc": "2027-01-02T19:50:00.472897+00:00",
+        "finished_at_utc": "2027-01-02T19:50:06.412964+00:00",
+        "rows_read": 96,
+        "rows_written": 96
+      },
+      {
+        "source": "B1_seasonal_naive_q_v1",
+        "job": "forecast",
+        "status": "success",
+        "started_at_utc": "2027-01-02T19:49:55.249399+00:00",
+        "finished_at_utc": "2027-01-02T19:50:00.044739+00:00",
+        "rows_read": 96,
+        "rows_written": 96
+      },
+      {
+        "source": "ci_genmix",
+        "job": "ingest",
+        "status": "success",
+        "started_at_utc": "2027-01-02T19:49:23.794423+00:00",
+        "finished_at_utc": "2027-01-02T19:49:25.044591+00:00",
+        "rows_read": 1,
+        "rows_written": 0
+      },
+      {
+        "source": "ci_genmix",
+        "job": "gapfill",
+        "status": "partial",
+        "started_at_utc": "2027-01-02T19:49:23.375564+00:00",
+        "finished_at_utc": "2027-01-02T19:49:25.490204+00:00",
+        "rows_read": 83,
+        "rows_written": 0
+      },
+      {
+        "source": "om_forecast",
+        "job": "ingest",
+        "status": "success",
+        "started_at_utc": "2027-01-02T19:49:18.134417+00:00",
+        "finished_at_utc": "2027-01-02T19:49:21.300268+00:00",
+        "rows_read": 864,
+        "rows_written": 0
+      },
+      {
+        "source": "ex_demand",
+        "job": "ingest",
+        "status": "success",
+        "started_at_utc": "2027-01-02T19:49:16.200328+00:00",
+        "finished_at_utc": "2027-01-02T19:49:17.695617+00:00",
+        "rows_read": 135,
+        "rows_written": 1
+      },
+      {
+        "source": "ci_genmix",
+        "job": "ingest",
+        "status": "success",
+        "started_at_utc": "2027-01-02T19:49:14.471287+00:00",
+        "finished_at_utc": "2027-01-02T19:49:15.801304+00:00",
+        "rows_read": 8,
+        "rows_written": 0
+      }
+    ],
+    "transfer": {
+      "period_start_utc": "2027-01-01T00:00:00+00:00",
+      "bytes_estimated": 389084566,
+      "bytes_estimated_human": "371.1 MB",
+      "budget_bytes": 5368709120,
+      "budget_human": "5.0 GB",
+      "fraction_used": 0.0725,
+      "rows_returned": 3222737,
+      "runs_recorded": 319,
+      "state": "ok",
+      "estimate_note": "Measured from the width of returned values, not from the wire. It will disagree with the provider's figure; it exists to make a regression visible, not to say how much allowance is left."
+    }
+  }
+}
